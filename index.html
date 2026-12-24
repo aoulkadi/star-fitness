@@ -214,6 +214,110 @@ footer{padding:54px 0 90px;text-align:center;color:var(--mut);border-top:1px sol
 .sheet h3{margin:0 0 18px;font-size:23px;font-weight:900}
 .particle{position:fixed;z-index:400;width:9px;height:9px;border-radius:2px;pointer-events:none}
 @media(max-width:760px){.marquee{transform:none}}
+
+/* ===== readability + responsive pass (phone & PC) ===== */
+/* Intro: one caption at a time — outgoing text vanishes instantly,
+   incoming slide waits, so two texts never sit on top of each other. */
+.slide{transition:opacity .45s ease,visibility 0s .45s}
+.slide.on{transition:opacity .65s ease .3s,visibility 0s}
+.slide .cap{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:20px;right:20px;transition:opacity .18s ease;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.slide:not(.on) .cap{opacity:0}
+.slide::after{background:linear-gradient(0deg,rgba(0,0,0,.94) 4%,rgba(0,0,0,.62) 34%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.42))}
+.slide img{transform:scale(1.05)}
+.slide.on img{animation:kenburns 7.5s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.07) translateY(1%)}to{transform:scale(1.01) translateY(0)}}
+.slide h2{font-size:clamp(34px,7.5vw,68px);line-height:1.18}
+.slide p{line-height:1.75}
+.slide.on .cap>*{animation-delay:.45s}
+.slide.on .cap>*:nth-child(2){animation-delay:.58s}
+.slide.on .cap>*:nth-child(3){animation-delay:.71s}
+.bars i.run b{animation-duration:7s}
+.intro-foot{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#skip{position:static;flex:none}
+#introHint{position:static;color:#e3e3e9;font-size:13px;font-weight:700;line-height:1.6;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+@media(min-width:900px){
+  .slide .cap{left:56px;right:56px;bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .intro-foot{padding-inline:56px}
+  .bars{inset-inline:56px}
+}
+/* Hero: text always readable over the photo, sized for the screen */
+.hero::after{background:linear-gradient(0deg,#070707 3%,rgba(0,0,0,.72) 34%,rgba(0,0,0,.28) 62%,rgba(0,0,0,.55)),linear-gradient(90deg,rgba(225,6,0,.2),transparent 55%)}
+.hero .inner{padding:128px clamp(18px,4.5vw,48px) 56px}
+.hero h1{font-size:clamp(40px,9vw,88px);text-shadow:0 3px 26px rgba(0,0,0,.8)}
+.hero p{line-height:1.8;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{min-width:0;padding:13px 16px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px}}
+@media(max-width:560px){
+  .hero .ctas{flex-direction:column;align-items:stretch}
+  .hero .ctas .btn{width:100%}
+  .hero .chip{line-height:1.7;text-align:center}
+}
+/* Marquee: slow enough to read, correct direction, pauses on hover */
+.marquee .track{animation-duration:40s}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee:hover .track{animation-play-state:paused}
+/* Space cards: caption readable even on bright photos */
+.space::after{background:linear-gradient(0deg,rgba(0,0,0,.94) 2%,rgba(0,0,0,.55) 38%,transparent 68%)}
+.space .cap{left:0;right:0;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.space .chip{background:rgba(0,0,0,.6);color:#ffb3ae;border-color:rgba(255,255,255,.35)}
+.space{min-height:300px}
+@media(min-width:900px){.space{min-height:380px}}
+/* Layout rhythm per screen size */
+.wrap{padding-inline:clamp(16px,4vw,32px)}
+section{padding:clamp(48px,7vw,76px) 0}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}}
+@media(max-width:1023px){.g3{grid-template-columns:1fr}}
+@media(min-width:700px) and (max-width:1023px){.g3{grid-template-columns:1fr 1fr}.g3>*:last-child{grid-column:1/-1}}
+@media(min-width:1024px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.page-head{padding-top:104px}
+@media(min-width:900px){.page-head{padding-top:122px}}
+/* Rows, tabs, forms: wrap/stack on phones instead of squeezing or sideways scroll */
+.grow{min-width:min(160px,100%)}
+.tabs{flex-wrap:wrap;overflow:visible}
+.tabs button{flex:1 1 auto;padding:11px 14px}
+.ex-form{display:grid;grid-template-columns:1fr 68px 68px;gap:8px;margin-top:14px}
+.ex-form .btn{grid-column:1/-1}
+@media(min-width:700px){.ex-form{grid-template-columns:1fr 76px 76px auto}.ex-form .btn{grid-column:auto}}
+.class-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.class-form-row input:last-child{grid-column:1/-1}
+@media(min-width:700px){.class-form-row{grid-template-columns:1fr 1fr 96px}.class-form-row input:last-child{grid-column:auto}}
+#qrCanvas{width:min(230px,72vw);height:auto;aspect-ratio:1}
+.frame{width:min(220px,72vw);height:auto;aspect-ratio:1}
+.laser{animation-duration:2.8s}
+@media(max-width:640px){
+  header{padding:10px 14px;gap:10px}
+  .logo{font-size:17px}.logo .star{width:34px;height:34px}
+  .logo small{font-size:8.5px;letter-spacing:.1em}
+  .panel,.card{padding:18px}
+  .qr-card{padding:22px 16px}
+  .kpi{padding:16px}.kpi b{font-size:25px}
+  .price{padding:26px 20px}.price .amt{font-size:44px}
+  .row-item{padding:14px;gap:10px}
+  .bottom-nav{inset-inline:8px;padding:6px}
+  .bottom-nav button{font-size:12px;min-width:0;padding-inline:1px;white-space:nowrap}
+  .slide .cap{left:18px;right:18px}
+  #introHint{font-size:12px}
+  #skip{padding:13px 22px;font-size:15px}
+}
+
+/* ===== two versions: member experience / owner control ===== */
+.intro-actions{display:flex;gap:10px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.intro-btn{border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:14px 26px;font-weight:900;font-size:16px;backdrop-filter:blur(8px);transition:.25s}
+.intro-btn.primary{background:var(--red);border-color:var(--red);box-shadow:0 14px 36px rgba(225,6,0,.55)}
+.intro-btn:active{transform:scale(.95)}
+.mode-btn{margin-inline-start:auto;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 16px;font-weight:900;font-size:13px;white-space:nowrap;transition:.25s}
+.mode-btn:hover{background:rgba(225,6,0,.85)}
+@media(min-width:900px){.mode-btn{margin-inline-start:8px}}
+body[data-mode="member"] .bottom-nav button{font-size:14px}
+@media(max-width:640px){
+  .intro-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .intro-actions{flex-wrap:nowrap}
+  .intro-btn{flex:1;padding:14px 10px;font-size:15px}
+  .slide .cap{bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mode-btn{padding:8px 11px;font-size:12px}
+  .logo small{display:none}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.slide img{transform:none}}
 </style>
 </head>
@@ -223,8 +327,13 @@ footer{padding:54px 0 90px;text-align:center;color:var(--mut);border-top:1px sol
 <div id="intro" aria-label="مقدمة Star Fitness">
   <div class="bars" id="introBars"></div>
   <div id="introSlides"></div>
-  <div id="introHint">اضغط باش تكمل ← &nbsp;·&nbsp; الموسيقى كتبدا مع أول ضغطة</div>
-  <button id="skip">دخول للصالة ★</button>
+  <div class="intro-foot">
+    <div id="introHint">اضغط في أي بلاصة باش تدوز للشاشة اللي بعدها، ولا اختار كيفاش بغيتي تدخل</div>
+    <div class="intro-actions">
+      <button id="enterMember" class="intro-btn primary" onclick="enterSite('member')">دخول كعضو ★</button>
+      <button id="enterOwner" class="intro-btn" onclick="enterSite('owner')">دخول كصاحب الصالة</button>
+    </div>
+  </div>
 </div>
 
 <header>
@@ -233,6 +342,7 @@ footer{padding:54px 0 90px;text-align:center;color:var(--mut);border-top:1px sol
     <span>STAR FITNESS<small>IRON · BOXING · DISCIPLINE</small></span>
   </a>
   <nav class="top" id="topNav"></nav>
+  <button class="mode-btn" id="modeBtn" aria-label="تبديل الوضع"></button>
   <button class="icon-btn" id="musicBtn" aria-label="الموسيقى"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
 </header>
 
@@ -322,7 +432,7 @@ footer{padding:54px 0 90px;text-align:center;color:var(--mut);border-top:1px sol
         <p class="hint">اختار برنامج واجد ولا قاد البرنامج ديالك بنفسك. علّم على التمرين ملي تساليه.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="readyBtns"></div>
         <div id="myProgram"></div>
-        <form id="addExForm" style="display:grid;grid-template-columns:1fr 74px 74px auto;gap:8px;margin-top:14px">
+        <form id="addExForm" class="ex-form">
           <input id="exName" placeholder="تمرين جديد… مثال: Squat" required>
           <input id="exSets" type="number" min="1" max="10" value="4" aria-label="المجموعات">
           <input id="exReps" type="number" min="1" max="100" value="10" aria-label="التكرارات">
@@ -549,12 +659,12 @@ function showSlide(i){
   document.querySelectorAll(".slide").forEach((el,j)=>el.classList.toggle("on",j===i));
   document.querySelectorAll("#introBars i").forEach((el,j)=>{el.className=j<i?"done":j===i?"run":""});
   clearTimeout(slideT);
-  if(i<SLIDES.length-1)slideT=setTimeout(()=>showSlide(i+1),4200);
-  else slideT=setTimeout(endIntro,5200);
+  if(i<SLIDES.length-1)slideT=setTimeout(()=>showSlide(i+1),7000);
+  else slideT=setTimeout(()=>enterSite(mode),8000);
 }
 function endIntro(){clearTimeout(slideT);$("intro").classList.add("gone");setTimeout(()=>$("intro").remove(),800);vibrate(20)}
 $("intro").addEventListener("click",e=>{
-  if(e.target.id==="skip"){endIntro();return}
+  if(e.target.closest(".intro-actions"))return;
   startMusic();
   if(slideI<SLIDES.length-1)showSlide(slideI+1);else endIntro();
 });
@@ -562,9 +672,41 @@ showSlide(0);
 
 /* ================= navigation ================= */
 const VIEWS=[["home","الرئيسية","⌂"],["member","فضاء العضو","▦"],["door","الباب","◎"],["owner","صاحب الصالة","★"]];
-$("topNav").innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" onclick="go('${v[0]}')">${v[1]}</button>`).join("");
-$("bottomNav").innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" onclick="go('${v[0]}')"><span class="ic">${v[2]}</span>${v[1]}</button>`).join("");
+/* Two publishable versions of the same site:
+   ?mode=member  -> regular user only (home + member space, no owner/door controls, locked)
+   ?mode=owner   -> gym owner (everything, locked)
+   no parameter  -> choose on the intro screen, switch anytime from the header */
+const lockedMode=["member","owner"].includes(new URLSearchParams(location.search).get("mode"))
+  ?new URLSearchParams(location.search).get("mode"):null;
+let mode=lockedMode||"member";
+const allowedViews=()=>mode==="owner"?VIEWS:VIEWS.filter(v=>v[0]==="home"||v[0]==="member");
+function renderNav(){
+  const vs=allowedViews();
+  $("topNav").innerHTML=vs.map(v=>`<button data-v="${v[0]}" onclick="go('${v[0]}')">${v[1]}</button>`).join("");
+  $("bottomNav").innerHTML=vs.map(v=>`<button data-v="${v[0]}" onclick="go('${v[0]}')"><span class="ic">${v[2]}</span>${v[1]}</button>`).join("");
+  document.body.dataset.mode=mode;
+  const mb=$("modeBtn");
+  mb.style.display=lockedMode?"none":"";
+  mb.textContent=mode==="owner"?"👤 وضع العضو":"★ وضع صاحب الصالة";
+  if(lockedMode){
+    const other=lockedMode==="owner"?"enterMember":"enterOwner";
+    const el=$(other);if(el)el.remove();
+    const keep=$(lockedMode==="owner"?"enterOwner":"enterMember");
+    if(keep)keep.textContent="دخول للصالة ★";
+  }
+}
+function applyMode(m,announce){
+  mode=m;renderNav();
+  const current=document.querySelector(".view.on");
+  const cur=current?current.id.replace("view-",""):"home";
+  go(allowedViews().some(v=>v[0]===cur)?cur:"home");
+  if(announce)toast(m==="owner"?"وضع صاحب الصالة — التحكم كامل عندك ★":"وضع العضو — هكذا كيشوفها العضو العادي 👤");
+}
+function enterSite(m){applyMode(m,false);endIntro()}
+$("modeBtn").addEventListener("click",()=>applyMode(mode==="owner"?"member":"owner",true));
+renderNav();
 function go(v){
+  if(!allowedViews().some(x=>x[0]===v))v="home";
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="view-"+v));
   document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});vibrate(10);
@@ -588,7 +730,7 @@ document.querySelectorAll(".space").forEach(card=>{
 function countUp(el,target,suffix){
   if(reduced){el.textContent=target+suffix;return}
   const t0=performance.now();
-  const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+suffix;if(k<1)requestAnimationFrame(step)};
+  const step=t=>{const k=Math.min(1,(t-t0)/1600);el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+suffix;if(k<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
 function renderHome(){
@@ -612,7 +754,8 @@ function renderHome(){
 let io;
 function observeReveals(){
   if(io)io.disconnect();
-  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:0,rootMargin:"240px"});setTimeout(()=>document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in")),3500);
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:0,rootMargin:"160px 0px"});
+  setTimeout(()=>document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in")),2600);
   document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
 }
 addEventListener("scroll",()=>{
@@ -820,7 +963,7 @@ function renderOwner(){
           <button class="mini-btn danger" onclick="S.classes.splice(${i},1);save();renderOwner();toast('تحذفات الحصة')">حذف</button></div>`).join("")}
         <form id="classForm" style="display:grid;gap:8px;margin-top:12px">
           <input id="clName" placeholder="اسم الحصة… مثال: Boxing — صباحي" required>
-          <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:8px">
+          <div class="class-form-row">
             <input id="clDay" placeholder="الأيام" required><input id="clTime" type="time" value="18:00" required>
             <input id="clCap" type="number" value="14" min="2" max="60" aria-label="السعة"></div>
           <button class="btn sm" type="submit">زيد الحصة</button></form></div>
